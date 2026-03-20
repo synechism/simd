@@ -10,7 +10,45 @@ body {
   color: var(--foreground);
 }
 
-/* Smooth scrollbar for dark theme */
+/* ── SVG arrow animations ────────────────────────────────── */
+@keyframes dash-flow {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0;  }
+}
+.arrow-flow {
+  animation: dash-flow 0.5s linear infinite;
+}
+
+/* ── Lane change pulse ───────────────────────────────────── */
+@keyframes lane-changed {
+  0%   { box-shadow: 0 0 0 0px rgba(139,92,246,0.9); }
+  40%  { box-shadow: 0 0 0 6px rgba(139,92,246,0.3); }
+  100% { box-shadow: 0 0 0 0px rgba(139,92,246,0.0); }
+}
+.lane-changed {
+  animation: lane-changed 0.6s ease-out forwards;
+}
+
+/* ── Pipeline cycle block pulse ─────────────────────────── */
+@keyframes cycle-fill {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+.cycle-block {
+  transform-origin: left;
+  animation: cycle-fill 0.25s ease-out forwards;
+}
+
+/* ── Equation row slide-in ───────────────────────────────── */
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.eq-row {
+  animation: row-in 0.2s ease-out both;
+}
+
+/* ── Smooth scrollbar for dark theme ────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
